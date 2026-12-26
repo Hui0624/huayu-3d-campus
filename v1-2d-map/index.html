@@ -1454,12 +1454,6 @@ function buildField(b){
   g.add(field);
 
   // 依据 2025 平面图：田径场开放无围栏，西侧社团中心即看台
-  [[-1, 0], [1, 0]].forEach(([sx]) => {
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(b.d + 4, 3), fenceMat);
-    f.rotation.y = Math.PI / 2;
-    f.position.set(sx * (b.w / 2 + 1), 1.5, 0);
-    g.add(f);
-  });
 
   const el = document.createElement('div');
   el.className = 'label';
