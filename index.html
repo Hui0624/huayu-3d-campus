@@ -322,8 +322,10 @@ const REAL_PHOTOS = {
   field:          [{ src: './assets/photos/field.jpg',            cap: '400m 标准田径运动场' },
                    { src: './assets/photos/basketball.jpg',       cap: '东侧室外篮球场群' }],
   sportsHall:     [{ src: './assets/photos/basketball.jpg',       cap: '体育训练馆与室外球场' }],
-  eastHallN:      [{ src: './assets/photos/cxy.jpg',              cap: '实训与产学研综合体' }],
-  eastHallM:      [{ src: './assets/photos/studentCenter1.jpg',   cap: '东区大型文体实训馆' }]
+  cxyWest:        [{ src: './assets/photos/cxy.jpg',              cap: '产学研融合园区（官网实景）' }],
+  cxyMid:         [{ src: './assets/photos/cxy.jpg',              cap: '产学研融合园区（官网实景）' }],
+  cxyEast:        [{ src: './assets/photos/cxy.jpg',              cap: '产学研融合园区（官网实景）' }],
+  canteen8:       [{ src: './assets/photos/canteen.jpg',          cap: '校园餐厅实景' }]
 };
 
 const GALLERY_ITEMS = [
@@ -384,9 +386,19 @@ const CAMPUS_DATA = [
   { id:'sportsHall', name:'大学生体育训练馆', en:'Indoor Sports Training Hall', cat:'运动', zone:'东北文体区', x:170, z:-94, floors:2, style:'culture', color:0x748594, accent:0x3b8eea, keys:['亮蓝大跨屋盖','室内体育馆'], desc:'亮蓝色拱形大跨度室内体育训练馆，南邻室外篮球场群。', blocks:[{ w:60, d:28, floors:2, roof:'blue' }] },
   { id:'dorm19', name:'19公寓（原22）', en:'Dormitory 19 (Old #22)', cat:'生活', zone:'东北生活区', x:264, z:-168, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原22公寓','六层红砖'], desc:'东北生活区东段北排学生公寓。', blocks:[{ w:64, d:18, floors:6 }] },
   { id:'dorm18', name:'18公寓（原2）', en:'Dormitory 18 (Old #2)', cat:'生活', zone:'东区生活区', x:264, z:-130, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原2公寓','六层红砖'], desc:'位于19公寓与17公寓之间。', blocks:[{ w:64, d:16, floors:6 }] },
-  { id:'dorm17', name:'17公寓（原1）', en:'Dormitory 17 (Old #1)', cat:'生活', zone:'东区生活区', x:264, z:-94, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原1公寓','六层红砖'], desc:'东区宿舍南排，东临东区景观河。', blocks:[{ w:64, d:16, floors:6 }] },
-  { id:'eastHallN', name:'东北实训/产教中心大馆', en:'Northeast Blue-Roof Training Hall', cat:'实训', zone:'东北实训区', x:374, z:-132, floors:3, style:'culture', color:0x7e8f9e, accent:0x3b8eea, keys:['亮蓝大跨屋面','工程实训'], desc:'位于校园东北角、东区景观河东岸的大型亮蓝屋顶实训综合馆。', blocks:[{ w:64, d:92, floors:3, roof:'blue' }] },
-  { id:'eastHallM', name:'东区文体实训中心', en:'East Blue-Roof Activity Hall', cat:'实训', zone:'东区文体区', x:375, z:10, floors:3, style:'culture', color:0x7e8f9e, accent:0x3b8eea, keys:['亮蓝屋面','国际中心北侧'], desc:'位于华宇国际文化中心正北、东区景观河东岸的亮蓝屋顶大型场馆。', blocks:[{ w:48, d:62, floors:3, roof:'blue' }] },
+  { id:'dorm17', name:'17公寓（原1）', en:'Dormitory 17 (Old #1)', cat:'生活', zone:'东区生活区', x:264, z:-94, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原1公寓','六层红砖'], desc:'东区宿舍南排，东邻八餐厅。', blocks:[{ w:64, d:16, floors:6 }] },
+
+  /* 2025 最新现状：东区新建 20/21/22/23 公寓 + 八餐厅（替换旧卫星图上已拆除的旧蓝顶厂房） */
+  { id:'dorm20', name:'20公寓（原21）', en:'Dormitory 20 (Old #21)', cat:'生活', zone:'东北生活区', x:372, z:-168, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原21公寓','六层红砖','东区新建'], desc:'校园东北角六层学生公寓，位于19公寓正东侧、宇方路南缘。', blocks:[{ w:64, d:20, floors:6 }] },
+  { id:'canteen8', name:'八餐厅', en:'Canteen No.8', cat:'生活', zone:'东区生活区', x:316, z:-112, floors:2, style:'stone', color:0xb88468, accent:0xffb454, keys:['八餐厅','二层','东区餐饮'], desc:'南北向布置于17/18公寓与21公寓之间的东区学生餐厅。', blocks:[{ w:18, d:52, floors:2 }] },
+  { id:'dorm21', name:'21公寓（原19）', en:'Dormitory 21 (Old #19)', cat:'生活', zone:'东区生活区', x:372, z:-102, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原19公寓','六层红砖','西邻八餐厅'], desc:'东排学生公寓，西邻八餐厅，南临天工路。', blocks:[{ w:64, d:22, floors:6 }] },
+  { id:'dorm22', name:'22公寓（原20）', en:'Dormitory 22 (Old #20)', cat:'生活', zone:'东区生活区', x:372, z:-24, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['原20公寓','六层红砖','天工路南'], desc:'位于天工路南侧、23公寓北侧的六层学生公寓。', blocks:[{ w:64, d:22, floors:6 }] },
+  { id:'dorm23', name:'23公寓', en:'Dormitory 23', cat:'生活', zone:'东区生活区', x:372, z:38, floors:6, style:'brick', color:0xa85846, accent:0x7cc4ff, keys:['23公寓','六层红砖','国际中心北侧'], desc:'东排新建六层学生公寓，位于22公寓正南、华宇国际文化中心正北。', blocks:[{ w:64, d:22, floors:6 }] },
+
+  /* 2025 最新现状：泽虬湖北岸产学研融合园区（3栋，官网实景已建成，旧卫星图尚未更新） */
+  { id:'cxyWest', name:'产学研融合园区（西）', en:'Industry-Academia Park West', cat:'科研', zone:'泽虬湖北岸', x:-210, z:-292, floors:3, style:'brick', color:0x9e4b3c, accent:0x7ef0c0, keys:['产教融合','三层滨湖','官网实景'], desc:'位于泽虬湖北岸西段，红砖框架配大面玻璃幕墙。', blocks:[{ w:78, d:16, floors:3 }] },
+  { id:'cxyMid', name:'产学研融合园区（中）', en:'Industry-Academia Park Center', cat:'科研', zone:'泽虬湖北岸', x:-96, z:-292, floors:3, style:'brick', color:0x9e4b3c, accent:0x7ef0c0, keys:['产教融合','三层滨湖','官网实景'], desc:'位于泽虬湖北岸中段，楼顶设「产学研融合园区」红字标识。', blocks:[{ w:68, d:16, floors:3 }] },
+  { id:'cxyEast', name:'产学研融合园区（东）', en:'Industry-Academia Park East', cat:'科研', zone:'泽虬湖北岸', x:18, z:-292, floors:3, style:'brick', color:0x9e4b3c, accent:0x7ef0c0, keys:['产教融合','三层滨湖','官网实景'], desc:'位于泽虬湖北岸东段，承载科研孵化与工程实践。', blocks:[{ w:88, d:16, floors:3 }] },
 
   { id:'admin', name:'行政楼', en:'Administration Tower (10F)', cat:'行政', zone:'中轴核心区', x:-164, z:114, floors:10, shape:'circle', style:'admin', color:0x9b4436, accent:0xffd166, keys:['十层标志性圆塔','白色圆形基座','官网实景'], desc:'校园标志性十层圆形主行政楼，坐落于宽阔白色圆形基座之上，楼顶设红字「山东华宇工学院」，正南即孔子文化广场。', blocks:[{ w:54, d:54, floors:2, color:0xe6e3dc }, { w:38, d:38, floors:8, f0:2, color:0x9b4436 }] },
   { id:'teach4', name:'4教学楼（原22）', en:'Teaching Building 4 (Old #22)', cat:'教学', zone:'环形教学区', x:-142, z:-8, floors:5, style:'brick', color:0xa04d3d, accent:0x9fd4ff, keys:['原22教学楼','连廊通5教'], desc:'位于环形教学区北中轴，东西双侧空中连廊连通南侧5教学楼。', blocks:[{ w:76, d:20, floors:5 }] },
@@ -416,15 +428,21 @@ const CAMPUS_DATA = [
 ];
 
 const LAKE = { x: 0, z: -245, w: 1020, d: 58 };
+/* 泽虬湖 3 座官网实景已建成的命名大桥（力行桥/泽虬桥/知行桥）+ 东西外缘干道桥 */
+const LAKE_BRIDGES = [
+  { name: '力行桥', x: -152, w: 11, canopy: false },
+  { name: '泽虬桥', x: 52,   w: 11, canopy: true  },
+  { name: '知行桥', x: 204,  w: 11, canopy: false }
+];
 const OUTER_LAKE_BRIDGES = [{ x: -431, w: 14 }, { x: 467, w: 22 }];
+/* 校内东区景观河仅保留 1 座金蓝大道跨河主桥（精简不冗余） */
 const CAMPUS_BRIDGES = [
-  { x: 216, z: 172, rotY: -0.17, len: 18, w: 11 },
-  { x: 324, z: -64, rotY: 0,     len: 16, w: 10 }
+  { x: 216, z: 172, rotY: -0.17, len: 18, w: 11 }
 ];
 const CONFUCIUS_PLAZA = { x: -180, z: 200, w: 66, d: 56 };
 const QIXING_PLAZA    = { x: -104, z: 180, r: 24 };
 const SW_POND         = { x: -246, z: 184, rx: 14, rz: 12 };
-const EAST_CANAL_PTS  = [[326,-206],[324,-120],[324,-64],[322,20],[318,108],[298,148],[262,166],[216,172],[188,198],[186,254]];
+const EAST_CANAL_PTS  = [[320,-56],[320,20],[318,108],[298,148],[262,166],[216,172],[188,198],[186,254]];
 
 const CORRIDORS = [
   { x1: 222, z1: -34, x2: 222, z2: 12,  w: 6.4, f0: 1, floors: 3, style: 'glass' },
@@ -750,6 +768,18 @@ function buildGround(){
     new THREE.MeshStandardMaterial({ color: 0x26382f, roughness: 1 }));
   mesh.rotation.x = -Math.PI / 2; mesh.position.y = -0.5; mesh.receiveShadow = true;
   groups.ground.add(mesh);
+
+  // 2025 最新现状补丁：柔和遮罩旧 Esri 卫星图上东区已拆除蓝顶厂房与北岸农田，使 20-23公寓、八餐厅与产学研园区自然贴地
+  const patchMat = new THREE.MeshStandardMaterial({ color: 0x4b5c4d, roughness: 0.96 });
+  const paveMat  = new THREE.MeshStandardMaterial({ color: 0x8d8e88, roughness: 0.92 });
+  const eastPatch = new THREE.Mesh(new THREE.PlaneGeometry(82, 250), patchMat);
+  eastPatch.rotation.x = -Math.PI / 2; eastPatch.position.set(372, 0.065, -62); eastPatch.receiveShadow = true; groups.ground.add(eastPatch);
+  [-168, -102, -24, 38].forEach(pz => {
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(76, 34), paveMat);
+    pad.rotation.x = -Math.PI / 2; pad.position.set(372, 0.08, pz); pad.receiveShadow = true; groups.ground.add(pad);
+  });
+  const northPatch = new THREE.Mesh(new THREE.PlaneGeometry(340, 42), patchMat);
+  northPatch.rotation.x = -Math.PI / 2; northPatch.position.set(-96, 0.065, -292); northPatch.receiveShadow = true; groups.ground.add(northPatch);
 }
 
 const ROADS = [
@@ -819,6 +849,16 @@ function buildWater(){
   lakeM.rotation.x = -Math.PI / 2; lakeM.position.set(LAKE.x, 0.14, LAKE.z); groups.water.add(lakeM);
   addLabelTag('泽虬湖', -30, 8, LAKE.z, 'waterLabel');
   OUTER_LAKE_BRIDGES.forEach(br => addRealBridge(br.x, LAKE.z, LAKE.d + 10, br.w, Math.PI / 2));
+  LAKE_BRIDGES.forEach(br => {
+    addRealBridge(br.x, LAKE.z, LAKE.d + 10, br.w, Math.PI / 2);
+    if (br.canopy){
+      for (let i = 0; i < 6; i++){
+        const p = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.35, 7.6), i % 2 === 0 ? M.blueRoof : M.gold);
+        p.position.set(br.x, 4.6, LAKE.z - 22 + i * 8.8); groups.water.add(p);
+      }
+    }
+    addLabelTag(br.name, br.x, 7.5, LAKE.z, 'waterLabel');
+  });
 
   for (let i = 0; i < EAST_CANAL_PTS.length - 1; i++){
     const [x1, z1] = EAST_CANAL_PTS[i], [x2, z2] = EAST_CANAL_PTS[i + 1];
@@ -987,11 +1027,12 @@ function buildPlazasAndPavilions(){
   mkLb('孔子文化广场', cp.x, 12.2, cp.z - 4);
   mkLb('七星广场', qx.x, 11.2, qx.z);
 
+  // 东区新公寓与文化中心间、泽虬湖岸循证凉亭
   addChinesePavilion(-238, -214, M.pavRed, 0.92);
   addChinesePavilion(-73,  -274, M.pavGray, 0.92);
   addChinesePavilion(132,  -214, M.pavRed, 0.92);
   addChinesePavilion(266,  -274, M.pavGray, 0.92);
-  addSquarePavilion(340, 56);
+  addSquarePavilion(332, 62);
 }
 
 /* =========================================================================
@@ -1328,9 +1369,15 @@ function buildPlayer(){
   g.position.copy(player.pos); g.rotation.y = player.yaw; root.add(g);
 }
 
-function isOnOuterBridge(x, z){ return z >= LAKE.z - LAKE.d / 2 - 4 && z <= LAKE.z + LAKE.d / 2 + 4 && OUTER_LAKE_BRIDGES.some(br => Math.abs(x - br.x) <= br.w / 2); }
+function isOnOuterBridge(x, z){
+  if (z >= LAKE.z - LAKE.d / 2 - 4 && z <= LAKE.z + LAKE.d / 2 + 4){
+    if (OUTER_LAKE_BRIDGES.some(br => Math.abs(x - br.x) <= br.w / 2)) return true;
+    if (LAKE_BRIDGES.some(br => Math.abs(x - br.x) <= br.w / 2)) return true;
+  }
+  return false;
+}
 function isBlocked(x, z){
-  if (x < -460 || x > 490 || z < -280 || z > 300) return true;
+  if (x < -460 || x > 490 || z < -315 || z > 300) return true;
   if (z > LAKE.z - LAKE.d / 2 - 0.6 && z < LAKE.z + LAKE.d / 2 + 0.6 && !isOnOuterBridge(x, z)) return true;
   for (let i = 0; i < colliders.length; i++){
     const c = colliders[i], dx = x - c.x, dz = z - c.z;
