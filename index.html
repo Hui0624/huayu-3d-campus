@@ -259,7 +259,7 @@
   <button class="btn" id="btnCruise">▷ 自动巡游</button>
 </div>
 
-<div id="note">示意模型 · 非测绘数据 · 卫星：Esri · 照片：huayu.edu.cn</div>
+<div id="note">示意模型 · 非测绘数据 · 外墙贴图：Nano Banana · 卫星：Esri · 照片：huayu.edu.cn</div>
 
 <div id="loader"><div class="ring"></div><p>正在载入山东华宇工学院 3D 校园…</p></div>
 
@@ -748,6 +748,63 @@ function makeFacadeMaps(baseHex, style = 'brick'){
   return { map, emap };
 }
 
+const texLoader = new THREE.TextureLoader();
+const pbrImgs = {};
+const PBR_URLS = {
+  brick: './assets/textures/facade_brick.jpg',
+  admin: './assets/textures/facade_admin.jpg',
+  stone: './assets/textures/facade_stone.jpg',
+  darkgrid: './assets/textures/facade_darkgrid.jpg',
+  roofBlue: './assets/textures/roof_blue.jpg'
+};
+const sideMatRegistry = [];
+
+function applyPbrToMaterial(side, style, repX, repY){
+  const key = (style === 'culture') ? 'stone' : style;
+  const img = pbrImgs[key];
+  if (!img) return;
+  const tex = new THREE.Texture(img);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = isMobile ? 2 : 4;
+  // facade_admin 原图涵盖 3 层高度，纵向重复按 /3 缩放以保持真实窗比例
+  const ry = key === 'admin' ? Math.max(1, repY / 3) : repY;
+  const rx = key === 'brick' || key === 'stone' || key === 'darkgrid' ? Math.max(1, Math.round(repX * 0.9)) : Math.max(1, Math.round(repX * 0.8));
+  tex.repeat.set(rx, ry);
+  tex.needsUpdate = true;
+  side.map = tex;
+  if (key === 'admin'){ side.roughness = 0.42; side.metalness = 0.28; }
+  else if (key === 'brick'){ side.roughness = 0.88; side.metalness = 0.04; }
+  else if (key === 'darkgrid'){ side.roughness = 0.72; side.metalness = 0.12; }
+  else { side.roughness = 0.78; side.metalness = 0.06; }
+  side.needsUpdate = true;
+}
+
+function loadPbrTextures(){
+  Object.entries(PBR_URLS).forEach(([key, url]) => {
+    const im = new Image();
+    im.onload = () => {
+      pbrImgs[key] = im;
+      if (key === 'roofBlue'){
+        const rt = new THREE.Texture(im);
+        rt.colorSpace = THREE.SRGBColorSpace;
+        rt.wrapS = rt.wrapT = THREE.RepeatWrapping;
+        rt.repeat.set(2, 2);
+        rt.anisotropy = isMobile ? 2 : 4;
+        rt.needsUpdate = true;
+        M.blueRoof.map = rt; M.blueRoof.color.setHex(0xffffff); M.blueRoof.roughness = 0.42; M.blueRoof.metalness = 0.34; M.blueRoof.needsUpdate = true;
+        M.blueRidge.map = rt; M.blueRidge.color.setHex(0xffffff); M.blueRidge.roughness = 0.38; M.blueRidge.metalness = 0.38; M.blueRidge.needsUpdate = true;
+      } else {
+        sideMatRegistry.forEach(entry => {
+          const st = entry.style === 'culture' ? 'stone' : entry.style;
+          if (st === key) applyPbrToMaterial(entry.mat, entry.style, entry.repX, entry.repY);
+        });
+      }
+    };
+    im.src = url;
+  });
+}
+
 function makeBuildingSideMat(colorHex, style, repX, repY){
   const key = `${colorHex}_${style}_${repX}_${repY}`;
   if (matCache.has(key)) return matCache.get(key);
@@ -757,6 +814,8 @@ function makeBuildingSideMat(colorHex, style, repX, repY){
     map, emissiveMap: emap, emissive: 0xffc88a, emissiveIntensity: 0.0, roughness: 0.78, metalness: 0.08
   });
   matCache.set(key, side);
+  sideMatRegistry.push({ mat: side, style, repX, repY });
+  if (pbrImgs[style === 'culture' ? 'stone' : style]) applyPbrToMaterial(side, style, repX, repY);
   return side;
 }
 
@@ -1706,7 +1765,7 @@ addEventListener('resize', () => {
 });
 
 function init(){
-  buildGround(); buildSatelliteLayer(); buildRoads(); buildCourts(); buildWater();
+  buildGround(); buildSatelliteLayer(); loadPbrTextures(); buildRoads(); buildCourts(); buildWater();
   buildPlazasAndPavilions();
   CAMPUS_DATA.forEach(b => { if (b.id === 'field') buildField(b); else buildBuilding(b); });
   buildCorridors(); buildTrees(); buildPlayer();
